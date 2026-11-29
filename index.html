@@ -85,7 +85,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=20260926-learning" />
-    <link rel="stylesheet" href="refinement.css?v=20261119-profile">
+    <link rel="stylesheet" href="refinement.css?v=20261128-parking">
   </head>
   <body>
     <header class="site-header">
@@ -434,6 +434,7 @@
         <div class="resource-tabs" role="tablist" aria-label="Learning resources">
           <button id="classes-tab" role="tab" aria-selected="true" aria-controls="classes">Classes <span>01</span></button>
           <button id="modules-tab" role="tab" aria-selected="false" aria-controls="interactive-modules" tabindex="-1">Interactive Modules <span>01</span></button>
+          <button id="tools-tab" role="tab" aria-selected="false" aria-controls="interactive-tools" tabindex="-1">Interactive tools <span>01</span></button>
         </div>
         <div id="classes" role="tabpanel" aria-labelledby="classes-tab" tabindex="0">
           <article class="course-card" aria-labelledby="course-title">
@@ -463,6 +464,22 @@
             </div>
           </article>
         </div>
+
+        <div id="interactive-tools" role="tabpanel" aria-labelledby="tools-tab" tabindex="0" hidden>
+          <article class="course-card parking-tool" aria-labelledby="parking-title">
+            <div class="course-copy">
+              <p class="eyebrow">Sunlight &amp; Shade &middot; Lafayette, Louisiana</p>
+              <h3 id="parking-title">Follow the shade.</h3>
+              <p>Explore how shade moves across a parking lot. Choose a day and a spot, follow the sun, and compare modeled shade through the day, month, and year.</p>
+              <ul class="course-topics" aria-label="Explorer features"><li>134 parking spots</li><li>2027 calendar</li><li>Moving shadows</li></ul>
+            </div>
+            <div class="course-action">
+              <img class="parking-thumbnail" src="./parking-shade/data/ground.webp" alt="Overhead view of the parking lot used in the shade explorer" width="260" height="150" loading="lazy">
+              <a class="button primary course-button" href="./parking-shade/">Parking Shade Explorer <span aria-hidden="true">&rarr;</span></a>
+              <p>Explore the map and shade statistics</p>
+            </div>
+          </article>
+        </div>
       </section>
 
 
@@ -484,7 +501,7 @@
       <p>&copy; <span id="year"></span> Mohamed ElSaadani.</p>
     </footer>
 
-    <script src="script.js?v=20260927-folds"></script>
+    <script src="script.js?v=20261128-parking"></script>
   </body>
 </html>
 

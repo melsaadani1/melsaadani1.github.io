@@ -24,7 +24,8 @@ resourceTabs.forEach((tab,index)=>{
 function resourceAnchor(){
   if(location.hash==='#interactive-modules')chooseResourceTab(document.getElementById('modules-tab'));
   if(location.hash==='#classes')chooseResourceTab(document.getElementById('classes-tab'));
-  if(['#teaching','#interactive-modules','#classes'].includes(location.hash))document.getElementById('learning-resources').scrollIntoView({behavior:'instant',block:'start'});
+  if(location.hash==='#interactive-tools')chooseResourceTab(document.getElementById('tools-tab'));
+  if(['#teaching','#interactive-modules','#classes','#interactive-tools'].includes(location.hash))document.getElementById('learning-resources').scrollIntoView({behavior:'instant',block:'start'});
 }
 window.addEventListener('hashchange',resourceAnchor);
 window.addEventListener('load',()=>requestAnimationFrame(resourceAnchor),{once:true});

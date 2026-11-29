@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parking Shade Explorer | Mohamed ElSaadani</title>
+  <meta name="description" content="Explore moving shadows and compare modeled daily, monthly, and annual shade at 134 parking spots in Lafayette, Louisiana, using the 2027 calendar.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <link rel="canonical" href="https://melsaadani1.github.io/parking-shade/">
+  <meta property="og:title" content="Parking Shade Explorer | Mohamed ElSaadani">
+  <meta property="og:description" content="Follow the shade across 134 parking spots through the 2027 calendar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://melsaadani1.github.io/parking-shade/">
+  <link rel="stylesheet" href="styles.css?v=20261128-release">
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to the explorer</a>
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-identity" href="../"><span class="site-monogram" aria-hidden="true">ME</span><span>Mohamed ElSaadani</span></a>
+  <a class="return-link" href="../#interactive-tools"><span aria-hidden="true">&larr;</span> Learning Resources</a>
+</nav>
+<main id="app">
+  <header class="page-header">
+    <div><p class="eyebrow">PARKING SHADE EXPLORER · LAFAYETTE · 2027</p><h1>Follow the shade.</h1><p class="subtitle">Explore every day, then compare the shade at your parking spot.</p></div>
+    <div class="model-label">134 candidate spots<span>Approximate geometry · local time</span></div>
+  </header>
+  <section class="date-controls" aria-label="Date and parking spot">
+    <div class="date-field"><label for="date">Day of the year</label><div class="input-row"><button id="previous" aria-label="Previous day" disabled>Previous</button><input id="date" type="date" min="2027-01-01" max="2027-12-31" value="2027-06-21" disabled><button id="next" aria-label="Next day" disabled>Next</button></div></div>
+    <div class="spot-field"><label for="spot">Selected parking spot</label><select id="spot" disabled></select></div>
+  </section>
+  <section class="time-panel" aria-label="Time of day">
+    <div class="time-heading"><div><label for="time">Local time</label><output id="clock" for="time">Loading…</output></div><button id="play" class="primary" disabled>Play daylight</button></div>
+    <input id="time" aria-label="Time between sunrise and sunset" type="range" min="0" max="1" step="1" value="0" disabled>
+    <div class="time-bounds"><span id="sunrise">Sunrise —</span><span id="sun-path">Sun position —</span><span id="sunset">Sunset —</span></div>
+  </section>
+  <div class="workspace">
+    <section class="map-section" aria-label="Interactive shadow map">
+      <div class="map-toolbar"><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-level">1×</output><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit lot</button><button id="focus">Focus spot</button></div><span id="map-plane">Car-roof plane · 1.5 m</span></div>
+      <div id="map-container"><canvas id="map" role="img" aria-label="Parking plan with moving shadows. Select a spot using the menu or by clicking its outline.">Moving shadow map; use the parking spot menu for accessible selection.</canvas><div id="map-status" role="status">Loading terrain and tree geometry…</div><div id="map-tooltip" hidden></div></div>
+      <div class="legend"><span><i class="swatch sun"></i>Unshaded ground</span><span><i class="swatch shade"></i>Shade</span><span><i class="swatch unknown"></i>Unresolved</span><span><i class="swatch selected"></i>Selected spot</span></div>
+      <div class="map-note"><span>Scroll or pinch to zoom · drag to pan · click a spot</span><span id="render-info">Trees hidden; their shadows remain.</span></div>
+      <details id="settings"><summary>View settings</summary><div class="settings-grid">
+        <label>Shadow plane<select id="height"><option value="1.5">Car roof · 1.5 m</option><option value="0.05">Ground · 0.05 m</option></select></label>
+        <label>Shadow detail<select id="resolution"><option value="2">1 metre · faster</option><option value="1">0.5 metre · finer</option></select></label>
+        <label>Background<select id="background"><option value="photo">Original parking colors</option><option value="plan">Plain plan</option></select></label>
+        <label for="opacity">Shadow darkness <output id="opacity-value">34%</output><input id="opacity" type="range" min="10" max="70" value="34" step="1"></label>
+        <label class="check"><input id="trees" type="checkbox">Show tree outlines</label>
+      </div><p id="plane-note">Spot statistics always measure shade at 1.5 m above terrain.</p></details>
+    </section>
+    <aside class="spot-panel" aria-label="Selected parking spot statistics">
+      <div class="spot-heading"><span class="eyebrow">SELECTED SPOT</span><h2 id="spot-title">E20</h2><span id="spot-scenario">Car-roof height · 1.5 m</span></div>
+      <div class="instant"><div class="instant-heading"><span>Shade right now</span><strong id="instant-shade">—</strong></div><div class="shade-meter"><div id="instant-known"></div><div id="instant-unknown"></div></div><p id="instant-detail" aria-live="polite">Loading the selected spot…</p></div>
+      <div class="stat-cards" aria-live="polite">
+        <article class="stat"><div class="stat-title"><h3>Daily</h3><span id="daily-period">—</span></div><strong id="daily-hours">—</strong><p id="daily-detail">—</p><small id="daily-coverage">—</small></article>
+        <article class="stat"><div class="stat-title"><h3>Monthly</h3><span id="monthly-period">—</span></div><strong id="monthly-hours">—</strong><p id="monthly-detail">—</p><small id="monthly-coverage">—</small></article>
+        <article class="stat"><div class="stat-title"><h3>Annual</h3><span>2027 · 365 days</span></div><strong id="annual-hours">—</strong><p id="annual-detail">—</p><small id="annual-coverage">—</small></article>
+      </div>
+      <p class="stat-explanation">Hours are averaged across the spot’s area. Half a spot shaded for 8 hours equals 4 shaded area-hours. Ranges account for unresolved rays.</p>
+    </aside>
+  </div>
+  <section class="charts" aria-label="Shade profiles for selected spot">
+    <div class="chart"><div class="chart-heading"><h2>Shade through this day</h2><span>15-minute samples · car-roof height</span></div><svg id="day-chart" role="img" aria-label="Shaded area percentage over the selected day"></svg><p class="chart-note">Solid = known shade · pale band = unresolved area · line = selected time</p></div>
+    <div class="chart"><div class="chart-heading"><h2>Shade through the year</h2><span>Average hours per day · all 365 days</span></div><svg id="year-chart" role="img" aria-label="Monthly average shaded area-hours per day"></svg><p class="chart-note">Tree cover is held constant through the year; seasonal leaf changes are not modeled.</p></div>
+  </section>
+  <details class="method"><summary>Model settings and interpretation</summary><div class="method-copy">
+    <p>Sunrise and sunset are calculated for the lot at 30.21981° N, 92.04421° W with the NREL solar-position method. The slider follows each day in America/Chicago, including CST/CDT. Horizon times are rounded to the nearest minute. Solar directions are interpolated from one-minute calculations.</p>
+    <p>The map follows modeled shadows from the terrain, surrounding objects, and trees. The same tree representation is used for the map and the annual calculations. Hiding tree outlines does not remove their shadows.</p>
+    <p>At sunrise and sunset the sun’s edge can be visible while its centre is below the geometric horizon. The map marks this interval as horizon light: the direct-ray model has not started or has ended. Very low sun can also leave the finite context unresolved. Sunrise/sunset assumes an unobstructed horizon, not local tree or building obstructions.</p>
+    <p>Spot totals use the original 15-minute midpoint calculations at 1.5 m above ground, with 0.75 m receiver spacing. Daily, monthly and annual totals cover the selected day, every day of its month, and all of 2027. Monthly and annual averages are calculated from those daily totals. The map’s ground option affects the displayed shadows only.</p>
+    <p>The explorer uses an approximate three-dimensional representation of the lot, surrounding terrain, and trees. Parking boundaries are approximate and the inventory is partial. The assumed tree cover, unseen objects and registration errors can affect shade. Bounds cover unresolved rays under an assumed exterior height limit, not all real-world uncertainty. No weather, diffuse light, heat or calibrated seasonal foliage is simulated.</p>
+    <p><a href="https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.sun_rise_set_transit_spa.html" target="_blank" rel="noreferrer">Solar calculation reference</a></p>
+  </div></details>
+  <footer>Research demonstration · modeled shade, not a weather forecast or a guarantee of parking availability or full-vehicle shade. <a href="../#interactive-tools">Back to Learning Resources</a></footer>
+</main>
+<script type="module" src="app.mjs?v=20261128-release"></script>
+</body></html>

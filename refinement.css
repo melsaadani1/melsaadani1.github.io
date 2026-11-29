@@ -125,3 +125,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #a97438;outline-offset:4p
 .presentation-list article>span{margin-bottom:8px;font-size:10px}
 .presentation-list p{max-width:880px}
 @media(max-width:720px){.fold-section{padding-block:0;scroll-margin-top:105px}.section-disclosure>summary{padding:24px 0}.fold-heading{font-size:28px;gap:15px}.fold-title{gap:6px}.fold-title .eyebrow{font-size:9px}.fold-count{font-size:11px}.fold-control{gap:0}.fold-control>span{display:none!important}.fold-control svg{height:36px;width:36px}.fold-content{padding-bottom:25px}.fold-section .publication-list h3,.presentation-list h3{font-size:20px}.fold-section .publication-list article{padding:20px 0}.publication-list .publication-award{font-size:11px}}
+
+/* Parking explorer entry, within the existing resource layout. */
+.resource-tabs{flex-wrap:wrap}
+.parking-thumbnail{display:block;width:260px;max-width:100%;height:150px;object-fit:cover;object-position:55% 53%;background:#e9ece9;border:1px solid var(--line);border-radius:4px;margin-bottom:16px}
+.parking-tool .course-action{min-width:0}
+@media(max-width:640px){.parking-thumbnail{width:100%;height:160px}.resource-tabs button{font-size:12px;padding:10px 11px}}
