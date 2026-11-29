@@ -143,5 +143,6 @@ async function init(){try{
   photo=new Image();photo.onload=drawMap;photo.src='data/ground.webp';worker=new Worker('shadow-worker.mjs?v=20261128-smooth',{type:'module'});worker.onmessage=receive;worker.onerror=e=>{status('Could not start the shadow calculation. Reload this page in a current browser.',true);stopPlay();};worker.postMessage({type:'init',config,surface,terrain,samples,volumes},[surface,terrain,samples]);
   new ResizeObserver(resizeMap).observe(ui['map-container']);new ResizeObserver(drawCharts).observe(ui['day-chart'].parentElement);new ResizeObserver(drawYearChart).observe(ui['year-chart'].parentElement);resizeMap();await loadDay();
 }catch(error){status(error.message+'. Please reload the page or try again shortly.',true);ui.clock.textContent='Could not load';}}
+document.addEventListener('parking:viewchange',event=>{if(event.detail==='model'){stopPlay();clearTimeout(refineTimer);save();}else{resizeMap();drawCharts();}});
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 init();

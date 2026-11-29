@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Parking lot in 3D | Parking Shade Explorer</title>
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="scene.css?v=20261128-3d">
+</head>
+<body>
+  <main id="viewer" aria-label="Interactive 3D parking lot">
+    <div class="scene-topbar">
+      <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span><span>Explore the lot</span><small>3D capture</small></div>
+      <div class="scene-actions"><button id="reset" disabled>Reset view</button><a id="back" href="../">Shade map</a></div>
+    </div>
+    <div id="loading" role="status">Preparing the 3D scene…</div>
+    <section id="error" hidden role="alert"><h1>The 3D scene could not load.</h1><p>Try again in a browser with hardware acceleration enabled. You can still use all shade calculations on the map.</p><button id="retry">Try again</button><a href="../">Return to shade map</a></section>
+  </main>
+  <script type="module" src="scene.mjs?v=20261128-3d"></script>
+</body>
+</html>

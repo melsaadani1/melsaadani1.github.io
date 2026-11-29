@@ -1,0 +1,17 @@
+html,body,#viewer{height:100%;margin:0;overflow:hidden;background:#b0bac2}
+body{font:15px/1.5 system-ui,sans-serif;color:#fff}
+#viewer{position:relative}
+#viewer .sse-viewer{--sse-accent:#74c5b8;--sse-grip:#d5b76a;--sse-bkg:#173b3fee;--sse-bkg-dark:#132e32;--sse-bkg-darkest:#0e2326;--sse-bkg-light:#365b60;--sse-font:system-ui,sans-serif;--sse-loading-track:#edf6f3}
+.scene-topbar{position:absolute;z-index:5;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
+.scene-label{display:flex;align-items:center;gap:9px;background:#16363be8;border:1px solid #ffffff24;border-radius:12px;padding:10px 14px;box-shadow:0 3px 18px #102e3224}
+.scene-label>span:nth-child(2){font-weight:600}.scene-label small{color:#cee0dd;font-size:12px;border-left:1px solid #ffffff35;padding-left:10px}
+.scene-dot{width:7px;height:7px;border-radius:50%;background:#a1d7bf}
+.scene-actions{display:flex;gap:8px;pointer-events:auto}
+.scene-actions button,.scene-actions a,#error button,#error a{font:inherit;font-size:14px;color:#fff;background:#16363be8;border:1px solid #ffffff40;border-radius:9px;padding:9px 13px;cursor:pointer;text-decoration:none}
+.scene-actions button:hover,.scene-actions a:hover{background:#1e5257}.scene-actions button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #efc879;outline-offset:3px}
+#loading{position:absolute;z-index:5;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#16363bf2;border-radius:10px;padding:10px 18px;font-size:14px;pointer-events:none}
+#error{position:absolute;z-index:8;inset:0;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#eef4f2;color:#203d42}
+#error[hidden],#loading[hidden]{display:none}
+#error h1{font-size:24px;margin:0}#error p{max-width:450px}#error a,#error button{margin:5px;background:#215c61}
+@media(max-width:600px){.scene-topbar{top:10px;left:10px;right:10px;gap:6px}.scene-label{padding:8px 10px;font-size:13px}.scene-label small,.scene-dot{display:none}.scene-actions{gap:5px}.scene-actions button,.scene-actions a{padding:8px 10px;font-size:12px}#loading{font-size:12px;bottom:68px}}

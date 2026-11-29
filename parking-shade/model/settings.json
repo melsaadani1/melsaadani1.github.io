@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "tonemapping": "none",
+  "highPrecisionRendering": false,
+  "background": {
+    "color": [
+      0.69,
+      0.73,
+      0.76
+    ]
+  },
+  "postEffectSettings": {
+    "sharpness": {
+      "enabled": false,
+      "amount": 0
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.1,
+      "blurLevel": 2
+    },
+    "grading": {
+      "enabled": false,
+      "brightness": 1,
+      "contrast": 1,
+      "saturation": 1,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "vignette": {
+      "enabled": false,
+      "intensity": 0.5,
+      "inner": 0.3,
+      "outer": 0.75,
+      "curvature": 1
+    },
+    "fringing": {
+      "enabled": false,
+      "intensity": 0.5
+    }
+  },
+  "animTracks": [
+    {
+      "name": "Parking lot to building entrance",
+      "duration": 36,
+      "frameRate": 24,
+      "loopMode": "none",
+      "interpolation": "spline",
+      "smoothness": 0.5,
+      "keyframes": {
+        "times": [
+          0,
+          180,
+          336,
+          444,
+          552,
+          720,
+          863
+        ],
+        "values": {
+          "position": [
+            5,
+            1.8,
+            10,
+            22,
+            3.5,
+            -3,
+            40,
+            1.9,
+            -17,
+            50,
+            1.9,
+            -21,
+            55,
+            1.9,
+            -29,
+            58,
+            1.9,
+            -47,
+            68,
+            1.8,
+            -53
+          ],
+          "target": [
+            40,
+            2,
+            -20,
+            52,
+            2.2,
+            -27,
+            62,
+            2.2,
+            -36,
+            65,
+            2.2,
+            -42,
+            67,
+            2.2,
+            -51,
+            73,
+            2.5,
+            -62,
+            77,
+            2,
+            -59
+          ],
+          "fov": [
+            55,
+            55,
+            55,
+            55,
+            55,
+            55,
+            55
+          ]
+        }
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "initial": {
+        "position": [
+          5,
+          1.8,
+          10
+        ],
+        "target": [
+          40,
+          2,
+          -20
+        ],
+        "fov": 55
+      }
+    }
+  ],
+  "annotations": [],
+  "startMode": "animTrack"
+}

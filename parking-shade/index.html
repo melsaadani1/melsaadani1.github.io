@@ -5,13 +5,13 @@
   <title>Parking Shade Explorer | Mohamed ElSaadani</title>
   <meta name="description" content="Explore moving shadows and compare modeled daily, monthly, and annual shade at 134 parking spots in Lafayette, Louisiana, using the 2027 calendar.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
   <link rel="canonical" href="https://melsaadani1.github.io/parking-shade/">
   <meta property="og:title" content="Parking Shade Explorer | Mohamed ElSaadani">
   <meta property="og:description" content="Follow the shade across 134 parking spots through the 2027 calendar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://melsaadani1.github.io/parking-shade/">
-  <link rel="stylesheet" href="styles.css?v=20261128-release">
+  <link rel="stylesheet" href="styles.css?v=20261128-3d">
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to the explorer</a>
@@ -24,6 +24,11 @@
     <div><p class="eyebrow">PARKING SHADE EXPLORER · LAFAYETTE · 2027</p><h1>Follow the shade.</h1><p class="subtitle">Explore every day, then compare the shade at your parking spot.</p></div>
     <div class="model-label">134 candidate spots<span>Approximate geometry · local time</span></div>
   </header>
+  <div class="explorer-tabs" role="tablist" aria-label="Explorer view">
+    <button id="shade-tab" role="tab" aria-selected="true" aria-controls="shade-view" tabindex="0">Shade map</button>
+    <button id="model-tab" role="tab" aria-selected="false" aria-controls="model-view" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 0v10m9-5-9 5-9-5m9 5v10"/></svg>Explore in 3D</button>
+  </div>
+  <div id="shade-view" role="tabpanel" aria-labelledby="shade-tab">
   <section class="date-controls" aria-label="Date and parking spot">
     <div class="date-field"><label for="date">Day of the year</label><div class="input-row"><button id="previous" aria-label="Previous day" disabled>Previous</button><input id="date" type="date" min="2027-01-01" max="2027-12-31" value="2027-06-21" disabled><button id="next" aria-label="Next day" disabled>Next</button></div></div>
     <div class="spot-field"><label for="spot">Selected parking spot</label><select id="spot" disabled></select></div>
@@ -70,7 +75,14 @@
     <p>The explorer uses an approximate three-dimensional representation of the lot, surrounding terrain, and trees. Parking boundaries are approximate and the inventory is partial. The assumed tree cover, unseen objects and registration errors can affect shade. Bounds cover unresolved rays under an assumed exterior height limit, not all real-world uncertainty. No weather, diffuse light, heat or calibrated seasonal foliage is simulated.</p>
     <p><a href="https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.sun_rise_set_transit_spa.html" target="_blank" rel="noreferrer">Solar calculation reference</a></p>
   </div></details>
+  </div>
+  <section id="model-view" role="tabpanel" aria-labelledby="model-tab" hidden>
+    <div class="model-intro"><div><p class="eyebrow">THE PARKING LOT, UP CLOSE</p><h2>Step into the scene.</h2></div><p>Explore the captured lot, trees, and building in three dimensions. Click the pavement to walk, or drag to look around.</p></div>
+    <div id="model-mount" aria-label="3D parking lot viewer"></div>
+    <div class="model-caption"><p><strong>Captured lighting.</strong> The 3D scene shows the light recorded during capture. Use the Shade map to explore changing sunlight and calculate shade.</p><span>Walk · Orbit · Fly · Fullscreen</span></div>
+  </section>
   <footer>Research demonstration · modeled shade, not a weather forecast or a guarantee of parking availability or full-vehicle shade. <a href="../#interactive-tools">Back to Learning Resources</a></footer>
 </main>
-<script type="module" src="app.mjs?v=20261128-release"></script>
+<script type="module" src="app.mjs?v=20261128-3d"></script>
+<script type="module" src="explorer-views.mjs?v=20261128-3d"></script>
 </body></html>
